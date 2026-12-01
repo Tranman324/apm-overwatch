@@ -218,7 +218,7 @@ Below the frontmatter, the document starts with `# APM Plan` followed by the Pla
 
 **Task Format.** Each Task in the Plan:
 
-*Header:* `### Task <N>.<M>: <Title> - <Domain> Agent` exactly: N is the enclosing Stage's number, a colon after the ID, a plain ` - ` hyphen (not an em dash) before the Worker name, which ends in `Agent`.
+*Header:* `### Task <N>.<M>: <Title> - <Domain> Agent` exactly: N is the enclosing Stage's number, a colon after the ID, a plain ` - ` hyphen (not an em dash) before the Worker name, which ends in `Agent` (or is exactly `Manager` for a Task the Manager does itself).
 
 *Contents:*
 ```markdown
