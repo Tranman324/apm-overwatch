@@ -8,8 +8,8 @@ title: <Project Name>
 
 **Stage 1:**
 
-| Task | Status | Agent | Branch |
-|------|--------|-------|--------|
+| Task | Title | Status | Agent | Branch |
+|------|-------|--------|-------|--------|
 
 ## Worker Tracking
 

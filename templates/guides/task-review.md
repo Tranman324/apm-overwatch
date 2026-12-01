@@ -221,29 +221,37 @@ The Task Tracking section within the Tracker tracks Task statuses, agent assignm
 
 **Stage 2:**
 
-| Task | Status | Agent | Branch |
-|------|--------|-------|--------|
-| 2.1 | Done | frontend-agent | |
-| 2.2 | Active | backend-agent | feat/backend-models |
-| 2.3 | Active | frontend-agent | feat/frontend-auth |
-| 2.4 | Waiting: 2.1 | backend-agent | |
-| 2.5 | Ready | frontend-agent | |
+| Task | Title | Status | Agent | Branch |
+|------|-------|--------|-------|--------|
+| 2.1 | Gate five routes | Done | frontend-agent | |
+| 2.2 | Backend models | Active | backend-agent | feat/backend-models |
+| 2.3 | Sign-in screen | Active | frontend-agent | feat/frontend-auth |
+| 2.4 | Session API | Waiting: 2.1 | backend-agent | |
+| 2.5 | Settings screen | Ready | frontend-agent | |
 ```
+
+**Exact format.** Tooling outside the session reads this section, so its shape is fixed. A non-conforming Tracker is returned to you with the exact problems to fix before work moves on.
+- *Stage lines:* exactly `**Stage N:**` (its task table follows) or `**Stage N:** Complete` (collapsed, no table). N is the Plan's Stage number. Stages appear in order, each once. No Stage name, state word, date, PR number or note on the line.
+- *One table per Stage:* header exactly `| Task | Title | Status | Agent | Branch |`, then the separator row, then one row per Task.
+- *Task cell:* the Plan's Task ID only (`2.1`, or `2.1b` for a Task added by plan modification). The Task must exist in the Plan under that Stage.
+- *Title cell:* the Plan's Task title, without the `- <Domain> Agent` suffix.
+- *Status cell:* exactly one of the Task statuses below. No extra words.
+- *Nothing else:* no other tables, lists, prose, checklists or headings inside `## Task Tracking`. Coordination notes go in `## Working Notes`; closure checklists, gate items and QA results go in `## Review State`.
 
 **Task statuses:** `Ready`, `Active`, `Done`, `Waiting: <deps>`.
 
 **Task lifecycle:**
-- `Waiting: N.M` - dependencies not met. May list multiple dependencies.
+- `Waiting: N.M` - dependencies not met. May list multiple dependencies (`Waiting: 2.1, 2.3`).
 - `Ready` - all dependencies complete, can be dispatched.
-- `Active | branch-name` - dispatched, Worker is on a branch.
-- `Done | branch-name` - reviewed, branch pending merge.
-- `Done` (no branch) - merged.
+- `Active` with a Branch - dispatched, Worker is on that branch.
+- `Done` with a Branch - reviewed, branch pending merge.
+- `Done` with an empty Branch - merged.
 
 Write the end state of each Task for the review-dispatch cycle. When a Task is unblocked and dispatched in the same turn, write directly from Waiting to Active. When a Task is unblocked but cannot be dispatched - the assigned Worker has an Active Task or a pending report would unlock a better dispatch per `{GUIDE_PATH:task-assignment}` §2.4 Dispatch Standards - write Ready.
 
 **Branch cleanup:** After merging a completed branch per §2.5 Merge Standards, clear the Branch column for that Task row.
 
-**Stage collapse:** When all Tasks in a Stage are Done with no branches remaining, replace all Task rows with `**Stage N:** Complete`.
+**Stage collapse:** When all Tasks in a Stage are Done with no branches remaining, replace the Stage's `**Stage N:**` line and its whole table with the single line `**Stage N:** Complete`.
 
 **Batch edits:** Task ID column guarantees edit tool uniqueness for targeting individual rows. When multiple rows or working notes change in the same review-dispatch cycle, batch all Tracker updates into a single edit.
 

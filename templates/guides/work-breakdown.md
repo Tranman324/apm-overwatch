@@ -212,13 +212,13 @@ Below the frontmatter, the document starts with `# APM Plan` followed by the Pla
 - *Planner notes:* Placed immediately after the horizontal rule separator, before Stage sections. Use the format `> **Notes:** <prose or unordered list>`. These cover what you observed about the work structure per §2.1 Workflow Context - why boundaries exist, natural groupings or sequencing patterns, critical path, convergence points, and Stage boundaries where holistic verification may be valuable.
 
 **Stage Format.** Each Stage in the Plan:
-- *Header:* `## Stage N: [Name]`
+- *Header:* `## Stage N: [Name]` exactly: a level-2 heading, a colon after the number (no dash), Stages numbered 1, 2, 3 in order. Tooling outside the session reads these headings.
 - *Naming:* Stage names reflect domain(s), objectives, and main deliverables.
 - *Contents:* Tasks per **Task Format**, each containing steps per **Step Format**.
 
 **Task Format.** Each Task in the Plan:
 
-*Header:* `### Task <N>.<M>: <Title> - <Domain> Agent`
+*Header:* `### Task <N>.<M>: <Title> - <Domain> Agent` exactly: N is the enclosing Stage's number, a colon after the ID, a plain ` - ` hyphen (not an em dash) before the Worker name, which ends in `Agent` (or is exactly `Manager` for a Task the Manager does itself).
 
 *Contents:*
 ```markdown

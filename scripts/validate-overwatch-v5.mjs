@@ -33,6 +33,12 @@ const checks = [
   ['Kickoff task listing', 'templates/commands/apm-2-initiate-manager.md', 'Immediately after the initiation reads and before first dispatch'],
   ['Continuous stage dispatch', 'templates/guides/task-assignment.md', 'Plan approval already authorizes continuation within the Stage'],
   ['Statistical honesty', 'templates/_standards/WORKFLOW.md', 'no prevalence rate is claimed'],
+  ['Tracker table has a Title column', 'templates/apm/tracker.md', '| Task | Title | Status | Agent | Branch |'],
+  ['Tracking format is exact', 'templates/guides/task-review.md', 'Tooling outside the session reads this section, so its shape is fixed'],
+  ['Tracking stage line is bare', 'templates/guides/task-review.md', 'exactly `**Stage N:**` (its task table follows) or `**Stage N:** Complete`'],
+  ['Tracking checklists go to Review State', 'templates/guides/task-review.md', 'closure checklists, gate items and QA results go in `## Review State`'],
+  ['Plan stage heading is exact', 'templates/guides/work-breakdown.md', 'a colon after the number (no dash)'],
+  ['Plan task heading is exact', 'templates/guides/work-breakdown.md', 'a plain ` - ` hyphen (not an em dash)'],
 ];
 
 let failed = false;
